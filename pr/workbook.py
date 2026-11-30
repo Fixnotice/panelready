@@ -174,6 +174,7 @@ COLS = {
     "phone": ("Practice phone", 14.5, "phone"),
     "phone_shared": ("Phone note", 40, "text"),
     "new_kind": ("What kind of new", 30, "text"),
+    "locations": ("Locations (same owner)", 44, "text"),
     "linkedin_search": ("Owner on LinkedIn", 15, "linkedin"),
     "email_type": ("Email type", 12, "text"),
     "email_check": ("Email check", 17, "text"),
@@ -224,12 +225,12 @@ COLS = {
 SKIP = {"registry_link", "authorized_official", "official_title", "official_phone", "sole_proprietor"}
 
 FRONT = {   # what a caller reads first, per list kind; everything else follows in COLS order
-    "leads": ["priority", "score", "name", "new_kind", "contact_name", "contact_title", "contact_phone", "linkedin_search",
+    "leads": ["priority", "score", "name", "new_kind", "locations", "contact_name", "contact_title", "contact_phone", "linkedin_search",
               "phone", "phone_shared", "email", "email_type", "email_check", "website", "opener", "specialty",
               "specialty_group", "category", "city", "state", "zip", "registered", "days_since_registered", "why"],
-    "moved": ["priority", "score", "name", "moved_on", "moved_from", "address", "city", "state", "zip", "contact_name",
+    "moved": ["priority", "score", "name", "locations", "moved_on", "moved_from", "address", "city", "state", "zip", "contact_name",
               "contact_title", "contact_phone", "phone", "email", "website", "opener", "specialty", "category", "why"],
-    "changes": ["priority", "score", "name", "change_type", "change_detail", "changed_on", "contact_name",
+    "changes": ["priority", "score", "name", "locations", "change_type", "change_detail", "changed_on", "contact_name",
                 "contact_title", "contact_phone", "phone", "email", "website", "opener", "specialty", "category", "city",
                 "state", "zip", "why"],
     "reval": ["priority", "score", "name", "revalidation_due", "days_until_due", "medicare_enrollment",
@@ -250,10 +251,12 @@ TOP_COLS = ["score", "name", "new_kind", "contact_name", "contact_title", "conta
 KINDS = {   # file prefix -> (tab name, title, what it is)
     "leads": ("New practices", "New practices registered this week",
               "Every new practice in your territory, sorted best-first with the top 25 highlighted."),
-    "moved": ("Moved", "Practices that moved this week",
-              "Medicare and every commercial plan need the new address on file: paid work for you."),
-    "changes": ("Changes", "Reactivated and new specialties",
-                "NPIs that were reactivated or added a specialty this week. Both mean new enrollments."),
+    "moved": ("Moved", "Existing practices that moved this week",
+              "Established practices, not new ones. Medicare and every commercial plan need the new address on file: "
+              "paid work for you."),
+    "changes": ("Changes", "Existing practices: reactivated or a new specialty",
+                "Established practices, not new ones: NPIs that were reactivated or added a specialty this week. Both "
+                "mean new enrollments."),
     "history": ("Last 90 days", "Every new practice from the last 90 days",
                 "Your head start: the practices that registered before your first list, newest first."),
     "reval": ("Revalidation due", "Practices due for Medicare revalidation",
@@ -561,7 +564,8 @@ COLUMN_GUIDE = [
      "(fine, but a person's address gets answered more). The check says whether the email's domain takes mail today."),
     ("What kind of new", "Brand-new practice; a new location of an existing organization (it says which one when the "
      "registry does); an owner opening several locations at once; an existing office (other providers already use the "
-     "phone); or re-registered. Brand-new practices need everything set up; new locations usually need payer address "
+     "phone); re-registered; or, on the Moved and Changes tabs, an existing practice with the month it first "
+     "registered. Brand-new practices need everything set up; new locations usually need payer address "
      "and group enrollment updates."),
     ("Days since registered", "How many days ago the NPI was issued. The first 30-60 days are when a new practice picks "
      "who does its credentialing."),

@@ -120,10 +120,32 @@ def label(s: int) -> str:
 
 # ---------------------------------------------------------------- opener + contact
 
-def new_kind(r: dict) -> str:
-    """What kind of new this is, in a few words (Nov 2026; competitors sell this as 'truly new vs restructures')."""
+EXISTING_DAYS = 365          # registered longer ago than this: an existing practice, whatever list it's on
+
+
+def _existing(r: dict, today: Optional[dt.date] = None) -> bool:
+    """On a list of established practices (moved, changed, revalidation due), or registered over a year ago."""
+    if r.get("moved_from") or r.get("change_type") or r.get("revalidation_due"):
+        return True
+    try:
+        reg = dt.date.fromisoformat((r.get("registered") or "")[:10])
+    except ValueError:
+        return False
+    return ((today or dt.date.today()) - reg).days > EXISTING_DAYS
+
+
+def new_kind(r: dict, today: Optional[dt.date] = None) -> str:
+    """What kind of new this is, in a few words (Nov 2026; competitors sell this as 'truly new vs restructures').
+    Nov 23, 2026 (Cecily at MHIB): practices on the moved and changes lists are established, so they say so, with the
+    month they first registered, never "Brand-new practice"."""
     if r.get("replaces_npi"):
         return "Re-registered (replaces an older NPI)"
+    if _existing(r, today):
+        try:
+            when = dt.date.fromisoformat((r.get("registered") or "")[:10]).strftime(" (registered %b %Y)")
+        except ValueError:
+            when = ""
+        return ("Existing practice" if r.get("entity") == "practice/organization" else "Existing solo provider") + when
     if r.get("entity") != "practice/organization":
         return "New solo provider"
     if (r.get("subpart") or "").lower().startswith("y"):
@@ -745,7 +767,7 @@ def upgrade(rows: list[dict], week_end: Optional[dt.date], leie: dict, leie_as_o
         s, why = score(r, week_end)
         r["score"], r["why"] = s, f"{label(s)}: {why}"
         contact_fields(r)
-        r["new_kind"] = new_kind(r)
+        r["new_kind"] = new_kind(r, week_end)
         r["days_since_registered"] = days_since(r)
         r["linkedin_search"] = linkedin_link(r)
         r["opener"] = opener(r)
