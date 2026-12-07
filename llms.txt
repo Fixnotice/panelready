@@ -4,9 +4,9 @@
 
 ## Key facts
 - Source: CMS's NPPES Weekly Update file (public data), records unaltered. A practice appears one to two weeks after it registers.
-- Week ending November 29, 2026: 3,156 new practices and sole proprietors nationwide, 1,753 of them organizations.
+- Week ending December 6, 2026: 4,761 new practices and sole proprietors nationwide, 2,509 of them organizations.
 - Monthly, November 2026: 20,640 practices that registered 2-12 months ago and still aren't on Medicare's enrollment list (stuck in credentialing).
-- Monthly, November 2026: 53,257 practices due for Medicare revalidation within six months or overdue.
+- Monthly, December 2026: 53,770 practices due for Medicare revalidation within six months or overdue.
 - Each list: sorted best-first with the top 25 marked, phone, address, NPI, the owner's direct line where the registry lists it, websites, emails and Google ratings for organizations where found, an OIG exclusion check, and practices that moved that week.
 - Six categories: behavioral health; medical practices & clinics; dental; therapy & rehab; home care & senior living; DME, pharmacy & transport. Fifty specialty groups within them.
 - Prices (monthly, PayPal): local area $49; one state + one category $89; one state, every category $149; three states $199; every state $499. Yearly = 10 months. Every plan starts with 14 days free (first payment on day 14; cancel before then and pay nothing). Free preview with no card: this week's list for one state, every practice named, the best 10 with full contact details. 90-day guarantee.
