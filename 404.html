@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — PanelReady</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<script>
+/* Dec 21, 2026: some email programs make a link take in the bracket or full stop after it, so
+   https://panelready.co/states/california/ becomes .../california/). and lands here. Strip what can't end
+   a real address and go to the page that was meant. A real address never ends in these characters, so
+   this can't loop. */
+function panelreadyFix(path) {
+  var p = path;
+  try { p = decodeURIComponent(path); } catch (e) {}
+  var fixed = p.replace(/[)\]}>.,;:!'"\u2019\u201d]+$/, "");
+  return fixed !== p ? (fixed || "/") : "";
+}
+(function () {
+  var to = panelreadyFix(location.pathname);
+  if (to) {
+    document.documentElement.style.visibility = "hidden";
+    location.replace(to + location.search + location.hash);
+  }
+})();
+</script>
+<style>
+  body { margin: 0; background: #f6f8fb; color: #0f2340; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 560px; margin: 18vh auto 0; padding: 0 24px; text-align: center; }
+  h1 { font-size: 26px; margin: 0 0 10px; }
+  p { margin: 0 0 22px; color: #5b6b82; }
+  a { display: inline-block; background: #0f2340; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-weight: 600; }
+  a:hover { background: #0e7c7b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>This page doesn't exist.</h1>
+  <p>The link may be mistyped or out of date.</p>
+  <a href="/">Go to panelready.co</a>
+</main>
+</body>
+</html>
